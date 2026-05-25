@@ -47,7 +47,13 @@ st.write("Predict Sales using TV, Radio, and Newspaper advertising budgets.")
 # ---------------- LOAD DATASET ----------------
 # Use your advertising.csv dataset here
 
-df = pd.read_csv("Advertising.csv")
+import os
+
+current_dir = os.path.dirname(__file__)
+
+csv_path = os.path.join(current_dir, "Advertising.csv")
+
+df = pd.read_csv(csv_path)
 
 # Remove unnamed column if present
 if 'Unnamed: 0' in df.columns:
